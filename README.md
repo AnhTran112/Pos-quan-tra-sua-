@@ -104,11 +104,11 @@ Dự án được xây dựng với kiến trúc chuẩn MVC, giao diện hiện
 
 *Vui lòng điền thông tin của bạn vào đây trước khi nộp bài:*
 
-- **Họ và tên:** [Điền Tên Của Bạn]
-- **Mã sinh viên:** [Điền MSSV]
-- **Lớp / Khóa:** [Điền Lớp]
-- **Môn học:** [Điền Tên Môn Học]
-- **Giảng viên hướng dẫn:** [Điền Tên GVHD]
+- **Họ và tên:** Trần Tuấn Anh
+- **Mã sinh viên:** 2305CT0418
+- **Lớp :** CT07PM
+- **Môn học:** Thực hành nghề nghiệp 1
+- **Giảng viên hướng dẫn:** Mai Đức Trung
 
 ---
-*Cảm ơn đã xem qua dự án! Chúc bạn đạt điểm tối đa! 🎉*
+
