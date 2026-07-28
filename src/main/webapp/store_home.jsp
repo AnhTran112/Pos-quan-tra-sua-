@@ -105,7 +105,7 @@
                 <div class="card h-100 product-card">
                     <c:choose>
                         <c:when test="${not empty product.imageUrl}">
-                            <img src="${product.imageUrl}" alt="${product.name}" class="card-img-top" style="height: 200px; object-fit: cover;">
+                            <img src="${pageContext.request.contextPath}/${product.imageUrl}" alt="${product.name}" class="card-img-top" style="height: 200px; object-fit: cover;">
                         </c:when>
                         <c:otherwise>
                             <div class="product-img-mock" style="height: 200px; display: flex; align-items: center; justify-content: center; font-size: 3rem; background-color: #f8f9fa;">

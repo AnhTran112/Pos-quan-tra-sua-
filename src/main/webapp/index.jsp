@@ -105,7 +105,7 @@
                                 <div class="col">
                                     <div class="card h-100 product-card">
                                         <c:if test="${not empty product.imageUrl}">
-                                            <img src="${product.imageUrl}" class="card-img-top" alt="${product.name}" style="height: 150px; object-fit: cover; border-bottom: 1px solid #eee;">
+                                            <img src="${pageContext.request.contextPath}/${product.imageUrl}" class="card-img-top" alt="${product.name}" style="height: 150px; object-fit: cover; border-bottom: 1px solid #eee;">
                                         </c:if>
                                         <div class="card-body d-flex flex-column justify-content-between">
                                             <div>

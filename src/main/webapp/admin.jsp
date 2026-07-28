@@ -83,7 +83,7 @@
                             </div>
                             <div class="col-12">
                                 <label class="form-label">URL Hình ảnh</label>
-                                <input class="form-control" type="url" name="imageUrl" placeholder="https://example.com/image.jpg" />
+                                <input class="form-control" type="text" name="imageUrl" placeholder="static/images/products/..." />
                             </div>
                             <div class="col-12">
                                 <label class="form-label">Danh mục sản phẩm</label>
@@ -165,7 +165,7 @@
                                     <tr>
                                         <td>
                                             <c:if test="${not empty product.imageUrl}">
-                                                <img src="${product.imageUrl}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                                                <img src="${pageContext.request.contextPath}/${product.imageUrl}" alt="${product.name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
                                             </c:if>
                                             <c:if test="${empty product.imageUrl}">
                                                 <div style="width: 50px; height: 50px; background-color: #eee; border-radius: 8px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-image text-muted"></i></div>
@@ -230,7 +230,7 @@
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label">URL Hình ảnh</label>
-                                        <input class="form-control" type="url" name="imageUrl" value="${product.imageUrl}" />
+                                        <input class="form-control" type="text" name="imageUrl" value="${product.imageUrl}" />
                                     </div>
                                     <div class="col-12">
                                         <label class="form-label">Danh mục</label>
