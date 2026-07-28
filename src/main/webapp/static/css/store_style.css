@@ -1,0 +1,153 @@
+/* ==========================================================================
+   TEA STORE - STOREFRONT STYLES (Pink Theme)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #ff477e;
+    --primary-hover: #ff2a63;
+    --secondary-color: #fca311;
+    --bg-color: #fff0f5; /* Lavender Blush / Light Pink */
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --text-dark: #2d3748;
+    --text-muted: #718096;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+}
+
+/* --- Typography & Utilities --- */
+.text-primary { color: var(--primary-color) !important; }
+.bg-primary { background-color: var(--primary-color) !important; }
+.btn-primary { 
+    background: linear-gradient(135deg, #ff477e 0%, #ff8fa3 100%); 
+    border: none; 
+    color: white; 
+    transition: all 0.3s ease;
+}
+.btn-primary:hover { 
+    background: linear-gradient(135deg, #ff2a63 0%, #ff708a 100%);
+    box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+    transform: translateY(-2px);
+}
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+.header-brand {
+    font-weight: 800; 
+    background: linear-gradient(135deg, #ff477e, #a855f7); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent;
+    font-size: 1.5rem;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background: url('/pos-tra-sua/static/images/hero_banner.png') center/cover no-repeat;
+    border-radius: 24px;
+    padding: 80px 40px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(255, 71, 126, 0.15);
+}
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0) 100%);
+    z-index: 1;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* --- Product Cards (Glassmorphism) --- */
+.product-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(255, 71, 126, 0.05);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow: hidden;
+}
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 45px rgba(255, 71, 126, 0.15);
+}
+.product-img-wrapper {
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+}
+.product-img-wrapper img {
+    transition: transform 0.5s ease;
+}
+.product-card:hover .product-img-wrapper img {
+    transform: scale(1.08);
+}
+.badge-cat {
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    padding: 6px 12px; 
+    border-radius: 12px; 
+    background-color: rgba(255, 71, 126, 0.1);
+    color: var(--primary-color);
+}
+.price-tag {
+    color: var(--primary-color);
+    font-weight: 800;
+    font-size: 1.25rem;
+}
+
+/* --- Cart & UI Elements --- */
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: linear-gradient(135deg, #ff477e, #ff8fa3);
+    color: white;
+    border-radius: 50%;
+    padding: 0.25em 0.5em;
+    font-size: 0.75rem;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(255, 71, 126, 0.4);
+}
+.form-control, .form-select {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #ff8fa3;
+    box-shadow: 0 0 0 4px rgba(255, 71, 126, 0.1);
+}
+
+/* --- Footer --- */
+footer {
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+}
+
+/* --- Categories --- */
+.category-tab { border: 1px solid rgba(0,0,0,0.08); border-radius: 12px; padding: 8px 18px; color: #495057; text-decoration: none; background-color: white; font-weight: 500; transition: all 0.2s ease; }
+.category-tab:hover, .category-tab.active { background-color: var(--primary-color); color: white; border-color: var(--primary-color); box-shadow: 0 4px 12px rgba(255, 71, 126, 0.2); }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

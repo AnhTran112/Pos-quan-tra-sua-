@@ -1,0 +1,142 @@
+/* ==========================================================================
+   TEA STORE - ADMIN PANEL STYLES (Sleek Dark Mode & Pink Accents)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --admin-primary: #ff477e;
+    --admin-bg: #f4f6f9; /* Light background for main content */
+    --sidebar-bg: #111827; /* Deep Dark */
+    --sidebar-hover: rgba(255, 255, 255, 0.05);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--admin-bg);
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    background: var(--sidebar-bg);
+    min-height: 100vh;
+    color: rgba(255,255,255,0.6);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.05);
+}
+.sidebar .sidebar-brand {
+    background: linear-gradient(135deg, #ff477e, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+.sidebar a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    display: block;
+    padding: 14px 24px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    margin: 4px 12px;
+    border-radius: 12px;
+}
+.sidebar a:hover, .sidebar a.active {
+    color: #fff;
+    background: var(--sidebar-hover);
+    transform: translateX(4px);
+}
+.sidebar a.active {
+    background: linear-gradient(135deg, rgba(255, 71, 126, 0.2), rgba(168, 85, 247, 0.2));
+    border-left: 4px solid var(--admin-primary);
+}
+
+/* --- Cards & Containers --- */
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    background: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+.card-header-custom {
+    background-color: transparent;
+    border-bottom: 1px solid #f1f5f9;
+    padding: 20px 24px;
+    border-radius: 20px 20px 0 0 !important;
+}
+
+/* --- Tables --- */
+.table-responsive {
+    border-radius: 16px;
+    overflow: hidden;
+}
+.table {
+    margin-bottom: 0;
+}
+.table thead th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 16px;
+}
+.table tbody td {
+    padding: 16px;
+    vertical-align: middle;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+}
+.table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* --- Badges & Buttons --- */
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.btn-primary {
+    background: linear-gradient(135deg, #ff477e 0%, #ff8fa3 100%);
+    border: none;
+    border-radius: 10px;
+    font-weight: 500;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ff2a63 0%, #ff708a 100%);
+    box-shadow: 0 4px 12px rgba(255, 71, 126, 0.3);
+}
+.btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    border: none;
+    border-radius: 10px;
+}
+.btn-success:hover {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* --- Inputs --- */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    padding: 12px 16px;
+    background-color: #f8fafc;
+    transition: all 0.3s;
+}
+.form-control:focus, .form-select:focus {
+    background-color: #ffffff;
+    border-color: #ff8fa3;
+    box-shadow: 0 0 0 4px rgba(255, 71, 126, 0.1);
+}
+
+/* --- POS Specific --- */
+.product-card { border-radius: 16px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.03); transition: transform 0.2s, box-shadow 0.2s; background: white; }
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.cart-sticky { position: sticky; top: 20px; }
+.hero-panel { background: #fff; border-radius: 16px; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+.badge-cat { font-size: 0.75rem; font-weight: 600; padding: 4px 8px; border-radius: 8px; background-color: rgba(255, 71, 126, 0.1); color: var(--admin-primary); }
