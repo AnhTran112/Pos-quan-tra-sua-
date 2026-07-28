@@ -223,7 +223,7 @@
             </form>
 
             <div class="footer-text">
-                Dành cho khách mua hàng? <a href="${pageContext.request.contextPath}/">Vào Cửa Hàng Online →</a>
+                Dành cho khách mua hàng? <a href="${pageContext.request.contextPath}/store">Vào Cửa Hàng Online →</a>
             </div>
         </div>
     </div>

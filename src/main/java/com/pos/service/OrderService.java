@@ -145,6 +145,10 @@ public class OrderService {
         return orderDao.getAllOrders();
     }
 
+    public List<OrderEntity> getOrdersByCustomerId(Long customerId) {
+        return orderDao.getOrdersByCustomerId(customerId);
+    }
+
     public void updateStatus(Long orderId, String status) {
         if (orderId == null) {
             throw new IllegalArgumentException("Thiếu mã đơn hàng");

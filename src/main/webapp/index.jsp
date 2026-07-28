@@ -123,13 +123,18 @@
                                                     <input type="hidden" name="action" value="add" />
                                                     <input type="hidden" name="productId" value="${product.id}" />
                                                     <input type="hidden" name="redirect" value="pos" />
-                                                    <div class="col-12 mb-2">
-                                                        <select name="size" class="form-select form-select-sm" ${product.stockQuantity <= 0 ? 'disabled' : ''}>
-                                                            <option value="M">Size M (Giá gốc)</option>
-                                                            <option value="L">Size L (+5.000đ)</option>
-                                                            <option value="XL">Size XL (+10.000đ)</option>
-                                                        </select>
-                                                    </div>
+                                                    <c:if test="${product.category.name ne 'Topping' && product.category.name ne 'Bánh ngọt'}">
+                                                      <div class="col-12 mb-2">
+                                                          <select name="size" class="form-select form-select-sm" ${product.stockQuantity <= 0 ? 'disabled' : ''}>
+                                                              <option value="M">Size M (Giá gốc)</option>
+                                                              <option value="L">Size L (+5.000đ)</option>
+                                                              <option value="XL">Size XL (+10.000đ)</option>
+                                                          </select>
+                                                      </div>
+                                                    </c:if>
+                                                    <c:if test="${product.category.name eq 'Topping' || product.category.name eq 'Bánh ngọt'}">
+                                                          <input type="hidden" name="size" value="M" />
+                                                    </c:if>
                                                     <div class="col-6">
                                                         <input type="number" name="quantity" class="form-control form-control-sm" value="1" min="1" max="${product.stockQuantity}" required ${product.stockQuantity <= 0 ? 'disabled' : ''} />
                                                     </div>

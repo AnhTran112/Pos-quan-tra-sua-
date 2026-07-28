@@ -29,6 +29,18 @@ Dự án được xây dựng với kiến trúc chuẩn MVC, giao diện hiện
 - **Quản lý Khách hàng:** Lưu trữ thông tin hội viên/khách hàng thiết yếu.
 - **Cấu hình Cửa hàng:** Linh hoạt thay đổi Logo, Tên quán, Địa chỉ, Thông tin Ngân hàng (Mã QR thanh toán), Link MXH (Facebook, Zalo).
 
+### 3. Cửa Hàng Online (Dành Cho Khách Hàng)
+- Giao diện đặt hàng dành riêng cho khách tự mua hàng.
+- Tích hợp giỏ hàng, tùy chọn Size món ăn (ẩn Size cho các loại Topping và Bánh ngọt).
+- Đăng ký / Đăng nhập tài khoản nhanh chóng.
+- **Thông tin tài khoản:** Khách hàng có thể dễ dàng quản lý và cập nhật thông tin cá nhân, địa chỉ giao hàng.
+- **Lịch sử đơn hàng:** Hỗ trợ khách hàng theo dõi sát sao tình trạng các đơn hàng của mình (Đang chờ, Đang pha chế, Đã hoàn thành).
+
+### 4. Hệ Thống & Bảo Mật Nâng Cao
+- **Xác thực và Phân quyền:** Sử dụng AuthFilter để bảo vệ tuyệt đối các trang quản trị, bắt buộc đăng nhập để truy cập trang POS/Admin.
+- **Trang báo lỗi chuyên nghiệp (Custom Error Pages):** Xử lý ngoại lệ với trang thông báo 404 (Không tìm thấy trang) & 500 (Lỗi hệ thống) có giao diện đẹp mắt, thân thiện.
+- **Validation Server-side:** Kiểm tra và ràng buộc dữ liệu chặt chẽ ở mặt Backend (chống nhập sai tên, số lượng âm, giá trị âm), đảm bảo dữ liệu luôn an toàn 100%.
+
 ---
 
 ## 🛠️ Công Nghệ Sử Dụng

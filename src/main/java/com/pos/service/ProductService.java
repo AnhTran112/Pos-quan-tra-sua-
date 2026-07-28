@@ -20,6 +20,16 @@ public class ProductService {
     }
 
     public void createProduct(String name, String description, double price, int stockQuantity, String imageUrl, Long categoryId) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Tên sản phẩm không được để trống");
+        }
+        if (price < 0) {
+            throw new IllegalArgumentException("Giá sản phẩm không được âm");
+        }
+        if (stockQuantity < 0) {
+            throw new IllegalArgumentException("Số lượng tồn kho không được âm");
+        }
+        
         Category category = categoryDao.findById(categoryId);
         if (category == null) {
             throw new IllegalArgumentException("Category không tồn tại");
@@ -29,6 +39,16 @@ public class ProductService {
     }
 
     public void updateProduct(Long id, String name, String description, double price, int stockQuantity, String imageUrl, Long categoryId) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Tên sản phẩm không được để trống");
+        }
+        if (price < 0) {
+            throw new IllegalArgumentException("Giá sản phẩm không được âm");
+        }
+        if (stockQuantity < 0) {
+            throw new IllegalArgumentException("Số lượng tồn kho không được âm");
+        }
+        
         Category category = categoryDao.findById(categoryId);
         if (category == null) {
             throw new IllegalArgumentException("Category không tồn tại");

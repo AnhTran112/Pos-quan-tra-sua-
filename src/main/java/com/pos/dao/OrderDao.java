@@ -65,6 +65,20 @@ public class OrderDao {
         }
     }
 
+    public List<OrderEntity> getOrdersByCustomerId(Long customerId) {
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+            Query<OrderEntity> query = session.createQuery(
+                    "select distinct o from OrderEntity o " +
+                            "left join fetch o.items i " +
+                            "left join fetch i.product p " +
+                            "left join fetch p.category c " +
+                            "where o.customer.id = :customerId " +
+                            "order by o.createdAt desc", OrderEntity.class);
+            query.setParameter("customerId", customerId);
+            return query.list();
+        }
+    }
+
     public OrderEntity findByOrderCode(String orderCode) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
             Query<OrderEntity> query = session.createQuery(

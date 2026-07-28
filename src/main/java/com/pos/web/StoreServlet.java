@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet({"/store", "/store/checkout", "/store/contact", "/store/payment", "/store/success"})
+@WebServlet({"/store", "/store/checkout", "/store/contact", "/store/payment", "/store/success", "/store/orders", "/store/profile"})
 public class StoreServlet extends HttpServlet {
     private final ProductService productService = new ProductService();
     private final CategoryService categoryService = new CategoryService();
@@ -45,10 +45,44 @@ public class StoreServlet extends HttpServlet {
             loadPaymentPage(request, response);
         } else if ("/store/success".equals(path)) {
             request.getRequestDispatcher("/store_success.jsp").forward(request, response);
+        } else if ("/store/orders".equals(path)) {
+            loadOrderHistory(request, response);
+        } else if ("/store/profile".equals(path)) {
+            loadProfilePage(request, response);
         } else {
             // Default store home
             loadStoreHome(request, response);
         }
+    }
+
+    private void loadOrderHistory(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        Customer customer = (Customer) session.getAttribute("currentCustomer");
+        if (customer == null) {
+            response.sendRedirect(request.getContextPath() + "/store/login");
+            return;
+        }
+
+        List<OrderEntity> orders = orderService.getOrdersByCustomerId(customer.getId());
+        request.setAttribute("orders", orders);
+        request.getRequestDispatcher("/store_orders.jsp").forward(request, response);
+    }
+
+    private void loadProfilePage(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        HttpSession session = request.getSession();
+        Customer customer = (Customer) session.getAttribute("currentCustomer");
+        if (customer == null) {
+            response.sendRedirect(request.getContextPath() + "/store/login");
+            return;
+        }
+        
+        // Refresh customer from DB to get latest info
+        Customer latestCustomer = customerService.getCustomerById(customer.getId());
+        session.setAttribute("currentCustomer", latestCustomer);
+        
+        request.getRequestDispatcher("/store_profile.jsp").forward(request, response);
     }
 
     private void loadStoreHome(HttpServletRequest request, HttpServletResponse response)
@@ -161,6 +195,29 @@ public class StoreServlet extends HttpServlet {
                 request.setAttribute("errorMessage", "Lỗi: " + ex.getMessage());
             }
             request.getRequestDispatcher("/store_contact.jsp").forward(request, response);
+        } else if ("/store/profile".equals(path)) {
+            HttpSession session = request.getSession();
+            Customer customer = (Customer) session.getAttribute("currentCustomer");
+            if (customer != null) {
+                try {
+                    String fullName = request.getParameter("fullName");
+                    String phone = request.getParameter("phone");
+                    String email = request.getParameter("email");
+                    String address = request.getParameter("address");
+
+                    customerService.updateCustomer(customer.getId(), fullName, phone, email, address);
+                    request.setAttribute("successMessage", "Cập nhật thông tin thành công!");
+                    
+                    // Refresh customer in session
+                    Customer updated = customerService.getCustomerById(customer.getId());
+                    session.setAttribute("currentCustomer", updated);
+                } catch (Exception ex) {
+                    request.setAttribute("errorMessage", ex.getMessage());
+                }
+                request.getRequestDispatcher("/store_profile.jsp").forward(request, response);
+            } else {
+                response.sendRedirect(request.getContextPath() + "/store/login");
+            }
         }
     }
 

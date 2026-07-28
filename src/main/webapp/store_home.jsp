@@ -31,6 +31,8 @@
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li><span class="dropdown-item-text text-muted small">Tài khoản: ${sessionScope.currentCustomer.phone}</span></li>
+                            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/store/profile"><i class="bi bi-person me-1"></i> Thông tin tài khoản</a></li>
+                            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/store/orders"><i class="bi bi-clock-history me-1"></i> Lịch sử đơn hàng</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li><a class="dropdown-item text-danger" href="${pageContext.request.contextPath}/store/logout"><i class="bi bi-box-arrow-right me-1"></i> Đăng xuất</a></li>
                         </ul>
@@ -134,11 +136,16 @@
                                 <input type="hidden" name="quantity" value="1" />
                                 <input type="hidden" name="redirect" value="store" />
                                 <div class="d-flex gap-2">
-                                    <select name="size" class="form-select form-select-sm w-auto rounded-pill" ${product.stockQuantity <= 0 ? 'disabled' : ''}>
-                                        <option value="M">M</option>
-                                        <option value="L">L (+5k)</option>
-                                        <option value="XL">XL (+10k)</option>
-                                    </select>
+                                    <c:if test="${product.category.name ne 'Topping' && product.category.name ne 'Bánh ngọt'}">
+                                      <select name="size" class="form-select form-select-sm w-auto rounded-pill" ${product.stockQuantity <= 0 ? 'disabled' : ''}>
+                                          <option value="M">M</option>
+                                          <option value="L">L (+5k)</option>
+                                          <option value="XL">XL (+10k)</option>
+                                      </select>
+                                    </c:if>
+                                    <c:if test="${product.category.name eq 'Topping' || product.category.name eq 'Bánh ngọt'}">
+                                        <input type="hidden" name="size" value="M" />
+                                    </c:if>
                                     <button type="submit" class="btn btn-primary w-100 rounded-pill flex-grow-1" ${product.stockQuantity <= 0 ? 'disabled' : ''}>
                                         <i class="bi bi-cart-plus me-1"></i> ${product.stockQuantity > 0 ? 'Thêm' : 'Hết'}
                                     </button>
