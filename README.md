@@ -95,7 +95,7 @@ Dự án được xây dựng với kiến trúc chuẩn MVC, giao diện hiện
 
 Để truy cập các chức năng quản trị, bạn có thể sử dụng tài khoản mẫu:
 - **Tên đăng nhập:** `admin`
-- **Mật khẩu:** `123456`
+- **Mật khẩu:** `admin123`
 - **Vai trò (Role):** ADMIN
 
 ---
